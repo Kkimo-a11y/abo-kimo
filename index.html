@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta property="og:title" content="آلتي الحاسبة المتطورة">
+    <meta property="og:description" content="أول تطبيق قمت ببرمجته، جربه الآن!">
+    <meta property="og:image" content="رابط_صورة_للآلة">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلتي الحاسبة الاحترافية</title>
+    <style>
+        /* التنسيقات الأساسية */
+        body {
+            background-color: #121212;
+            /* تغيير نظام العرض ليدعم الإعلانات في الأعلى والأسفل */
+            display: flex;
+            flex-direction: column; /* ترتيب العناصر عمودياً */
+            align-items: center;
+            min-height: 100vh; /* استخدم min-height لتسمح بالتمرير إذا كان الإعلان كبيراً */
+            margin: 0;
+            padding: 15px 0; /* مسافة بسيطة من الأعلى والأسفل */
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* تنسيق مكان الإعلانات */
+        .ad-slot {
+            width: 100%;
+            max-width: 320px; /* حجم إعلان الموبايل الشائع */
+            height: 50px; /* ارتفاع تقريبي للبنر */
+            background-color: #3d3d3d; /* خلفية رمادية مؤقتة */
+            color: #ccc;
+            text-align: center;
+            line-height: 50px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px dashed #555; /* حدود منقطة لتوضيح المكان */
+        }
+        
+        .calculator {
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 300px;
+            margin-bottom: 20px; /* مسافة بين الآلة والإعلان السفلي */
+        }
+        
+        #display {
+            width: 100%;
+            height: 60px;
+            font-size: 30px;
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            background: #252525;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            background: #333;
+            color: white;
+            transition: 0.2s;
+        }
+        button:active { transform: scale(0.9); }
+        .operator { background: #ff9500; }
+        .clear { background: #ff3b30; }
+        .equal { background: #34c759; grid-column: span 2; border-radius: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="ad-slot" id="top-ad-slot">
+        إعلان (أعلى الآلة الحاسبة)
+    </div>
+
+    <div class="calculator">
+        <input type="text" id="display" readonly placeholder="0">
+        
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="appendToDisplay('/')">/</button>
+            <button onclick="appendToDisplay('*')">×</button>
+            <button onclick="deleteLast()">←</button>
+
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="appendToDisplay('-')">-</button>
+
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="calculate()">=</button>
+
+            <button onclick="appendToDisplay('0')" style="grid-column: span 2; border-radius: 30px;">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+    
+    <div class="ad-slot" id="bottom-ad-slot">
+        إعلان (أسفل الآلة الحاسبة)
+    </div>
+
+    <script>
+        /* JavaScript: هنا نبرمج العمليات الحسابية */
+        let display = document.getElementById('display');
+
+        function appendToDisplay(input) {
+            if (display.value === '0') display.value = '';
+            display.value += input;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                // eval تقوم بحساب السلسلة النصية كعملية رياضية
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
